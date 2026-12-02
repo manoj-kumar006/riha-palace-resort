@@ -1,0 +1,92 @@
+.highlight-card-reveal {
+  perspective: 1400px;
+}
+
+.highlight-card-float {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: highlight-card-float 7s ease-in-out infinite;
+}
+
+.highlight-card__surface {
+  --highlight-card-tilt-x: 0deg;
+  --highlight-card-tilt-y: 0deg;
+  transform: perspective(1400px)
+    rotateX(var(--highlight-card-tilt-x))
+    rotateY(var(--highlight-card-tilt-y))
+    scale(var(--highlight-card-scale, 0.93));
+  transform-style: preserve-3d;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 34px 72px -24px rgba(0, 0, 0, 0.58),
+    0 12px 30px -16px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 500ms ease,
+    opacity 500ms ease;
+  will-change: transform;
+}
+
+.highlight-card__surface.is-tilting {
+  transition-duration: 110ms, 500ms, 500ms;
+}
+
+.highlight-card__surface.is-active {
+  box-shadow:
+    0 42px 88px -24px rgba(0, 0, 0, 0.62),
+    0 16px 36px -16px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.highlight-card__image {
+  transform: translateZ(20px) scale(1.045);
+  backface-visibility: hidden;
+}
+
+.highlight-card__tag,
+.highlight-card__content {
+  transform: translateZ(54px);
+  backface-visibility: hidden;
+}
+
+.highlight-card__shade {
+  transform: translateZ(12px);
+}
+
+@keyframes highlight-card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 639px) {
+  .highlight-card__surface {
+    box-shadow:
+      0 24px 54px -22px rgba(0, 0, 0, 0.58),
+      0 8px 22px -14px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .highlight-card__tag,
+  .highlight-card__content {
+    transform: translateZ(32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-card-float {
+    animation: none;
+  }
+
+  .highlight-card__surface,
+  .highlight-card__surface.is-tilting {
+    transition-duration: 0.01ms;
+  }
+}
